@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doclyfy - Premium Edition</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS Variables & Reset (NEW COLOR PALETTE) --- */
+        :root {
+            /* Changed from Blue to Premium Violet/Indigo */
+            --primary: #7c3aed;        /* Violet 600 */
+            --primary-dark: #5b21b6;   /* Violet 800 */
+            --primary-light: #f3e8ff;  /* Light Lavender */
+            
+            /* Changed Accent to Emerald for 'Safe/Medical' feel amidst the Tech Vibe */
+            --accent: #10b981;         /* Emerald 500 */
+            
+            --dark: #1e1b4b;           /* Deep Indigo (Almost Black) */
+            --text-main: #374151;      /* Gray 700 */
+            --text-light: #6b7280;     /* Gray 500 */
+            
+            --bg-body: #ffffff;
+            --bg-section: #faf5ff;     /* Very subtle purple tint */
+            
+            /* New Gradient: Violet to Indigo */
+            --gradient: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+            
+            --shadow-sm: 0 4px 6px -1px rgba(124, 58, 237, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(124, 58, 237, 0.15), 0 8px 10px -6px rgba(124, 58, 237, 0.1);
+            
+            --font-bn: 'Hind Siliguri', sans-serif;
+            --font-en: 'Inter', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { 
+            scroll-behavior: smooth; 
+            overflow-x: hidden; 
+        }
+        
+        body { 
+            font-family: var(--font-bn); 
+            background-color: var(--bg-body); 
+            color: var(--text-main); 
+            line-height: 1.6; 
+            overflow-x: hidden; 
+        }
+
+        /* --- Global Utility Classes --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .section-padding { padding: 90px 0; }
+        .text-center { text-align: center; }
+        h1, h2, h3, h4, h5 { color: var(--dark); font-weight: 800; line-height: 1.25; }
+        p { color: var(--text-light); margin-bottom: 15px; }
+        img { max-width: 100%; height: auto; }
+        
+        /* Buttons */
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 32px; font-size: 16px; font-weight: 600; border-radius: 50px; transition: 0.3s; cursor: pointer; text-decoration: none; border: none; font-family: var(--font-bn); white-space: nowrap; }
+        
+        /* New Gradient Button */
+        .btn-primary { background: var(--gradient); color: white; box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(124, 58, 237, 0.5); }
+        
+        .btn-outline { background: white; border: 2px solid var(--primary); color: var(--primary); }
+        .btn-outline:hover { background: var(--primary-light); }
+
+        /* --- Header --- */
+        header { background: rgba(255,255,255,0.98); padding: 18px 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 1px 10px rgba(0,0,0,0.05); }
+        .nav-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .logo-box { display: flex; flex-direction: column; }
+        .logo { font-size: 28px; font-weight: 800; color: var(--primary-dark); font-family: var(--font-en); letter-spacing: -0.5px; text-decoration: none; line-height: 1; }
+        .logo i { color: var(--primary); }
+        .powered-by { font-size: 11px; color: var(--text-light); font-weight: 600; font-family: var(--font-en); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+        
+        .nav-links { display: flex; align-items: center; gap: 25px; }
+        .nav-links a.nav-item { color: var(--dark); text-decoration: none; font-weight: 600; transition: 0.3s; font-size: 15px; }
+        .nav-links a.nav-item:hover { color: var(--primary); }
+
+        /* --- Hero Section --- */
+        .hero { padding: 80px 0 120px; background: radial-gradient(circle at top right, #ede9fe 0%, #ffffff 40%); overflow: hidden; position: relative; }
+        
+        /* Background blob effect */
+        .hero::before { content: ''; position: absolute; top: -100px; left: -100px; width: 400px; height: 400px; background: rgba(124, 58, 237, 0.05); border-radius: 50%; filter: blur(80px); z-index: 0; }
+        
+        .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; position: relative; z-index: 1; }
+        
+        .hero-badge { background: var(--primary-light); color: var(--primary-dark); padding: 8px 20px; border-radius: 50px; font-size: 13px; font-weight: 700; display: inline-block; margin-bottom: 25px; font-family: var(--font-en); border: 1px solid rgba(124, 58, 237, 0.1); }
+        
+        .hero h1 { font-size: 44px; margin-bottom: 25px; color: var(--dark); line-height: 1.3; letter-spacing: -1px; }
+        .hero-sub-1 { font-size: 20px; color: var(--text-main); font-weight: 700; margin-bottom: 12px; }
+        .hero-sub-2 { font-size: 17px; color: var(--text-light); max-width: 550px; margin-bottom: 35px; font-family: var(--font-bn); }
+        
+        .hero-btn-group { display: flex; gap: 15px; flex-wrap: wrap; }
+        
+        .hero-img-box { position: relative; text-align: center; }
+        /* Image Border changed to gradient */
+        .hero-img { width: 100%; border-radius: 20px; box-shadow: var(--shadow-lg); border: 4px solid white; position: relative; z-index: 2; }
+        .hero-bg-shape { position: absolute; top: 10%; right: -10%; width: 100%; height: 100%; background: var(--gradient); border-radius: 20px; opacity: 0.1; z-index: 1; transform: rotate(5deg); }
+
+        /* --- Highlights --- */
+        .highlights { margin-top: -80px; position: relative; z-index: 10; margin-bottom: 80px; }
+        .highlight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        
+        .highlight-card { background: white; padding: 35px 30px; border-radius: 20px; box-shadow: 0 10px 40px -10px rgba(0,0,0,0.08); border: 1px solid #f3f4f6; transition: 0.3s; position: relative; overflow: hidden; }
+        .highlight-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: var(--gradient); }
+        
+        .highlight-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px -10px rgba(124, 58, 237, 0.15); }
+        
+        /* Icon box changed to rounded square */
+        .h-icon { font-size: 28px; color: white; margin-bottom: 20px; background: var(--gradient); width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 16px; box-shadow: 0 8px 15px rgba(124, 58, 237, 0.3); }
+        .highlight-card h3 { font-size: 20px; margin-bottom: 12px; }
+        
+        /* --- Features --- */
+        #features { background: var(--bg-section); }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 50px; }
+        
+        .feature-item { background: white; padding: 30px; border-radius: 16px; border: 1px solid transparent; transition: 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
+        .feature-item:hover { border-color: var(--primary); transform: scale(1.02); box-shadow: var(--shadow-sm); }
+        .f-icon-sm { color: var(--primary); font-size: 28px; margin-bottom: 18px; background: var(--primary-light); width: 50px; height: 50px; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; }
+
+        /* --- Security (Dark Violet Theme) --- */
+        .security-section { background: var(--dark); color: white; position: relative; overflow: hidden; }
+        /* Decorative circles */
+        .security-section::before { content: ''; position: absolute; right: -50px; top: -50px; width: 300px; height: 300px; border-radius: 50%; background: var(--primary); opacity: 0.2; filter: blur(50px); }
+        
+        .sec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; position: relative; z-index: 1; }
+        .sec-list li { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; font-size: 18px; background: rgba(255,255,255,0.05); padding: 10px 20px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); }
+        .sec-list i { color: var(--accent); } /* Emerald Green ticks */
+
+        /* --- Contact --- */
+        .contact-section { background: white; }
+        .contact-wrapper { display: grid; grid-template-columns: 1fr 1.5fr; gap: 0; box-shadow: var(--shadow-lg); border-radius: 24px; overflow: hidden; margin-top: 50px; }
+        
+        /* Left side gradient */
+        .contact-info { background: var(--dark); background-image: var(--gradient); color: white; padding: 60px; display: flex; flex-direction: column; justify-content: space-between; }
+        .contact-info h3 { color: white; margin-bottom: 20px; font-size: 24px; }
+        
+        .info-item { display: flex; align-items: flex-start; gap: 18px; margin-bottom: 30px; }
+        .info-item i { font-size: 20px; margin-top: 5px; color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.2); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+        
+        .contact-form { padding: 60px; background: white; }
+        .form-group { margin-bottom: 24px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--text-main); font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .form-control { width: 100%; padding: 14px 18px; border: 2px solid #f1f5f9; border-radius: 10px; font-size: 16px; font-family: var(--font-bn); transition: 0.3s; background: #f8fafc; }
+        .form-control:focus { outline: none; border-color: var(--primary); background: white; box-shadow: 0 0 0 4px var(--primary-light); }
+        .contact-grid-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+        /* --- Footer --- */
+        footer { background: #0f172a; color: #94a3b8; padding: 80px 0 30px; font-size: 15px; border-top: 5px solid var(--primary); }
+        .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 50px; margin-bottom: 60px; }
+        .footer-col h4 { color: white; font-size: 18px; margin-bottom: 30px; font-weight: 700; letter-spacing: 0.5px; }
+        
+        .footer-links li { margin-bottom: 14px; }
+        .footer-links a { color: #94a3b8; text-decoration: none; transition: 0.3s; display: flex; align-items: center; gap: 10px; }
+        .footer-links a:hover { color: var(--primary-light); padding-left: 5px; }
+        
+        .social-icons { display: flex; gap: 15px; margin-top: 25px; }
+        .social-icons a { width: 40px; height: 40px; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; border-radius: 10px; color: white; transition: 0.3s; text-decoration: none; }
+        .social-icons a:hover { background: var(--primary); transform: translateY(-3px); }
+        
+        .footer-bottom { border-top: 1px solid #1e293b; padding-top: 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+
+        /* --- Video Modal --- */
+        .video-modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(5px); z-index: 2000;
+            display: none; justify-content: center; align-items: center;
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .video-modal.active { display: flex; opacity: 1; }
+        .modal-content {
+            position: relative; width: 90%; max-width: 850px; aspect-ratio: 16/9;
+            background: black; border-radius: 16px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid #334155;
+        }
+        .close-btn {
+            position: absolute; top: -50px; right: 0; color: white;
+            font-size: 30px; cursor: pointer; background: none; border: none; transition: 0.3s;
+        }
+        .close-btn:hover { color: var(--accent); transform: rotate(90deg); }
+        iframe { width: 100%; height: 100%; border: none; }
+
+
+        /* --- Responsive Queries --- */
+        @media (max-width: 992px) {
+            .hero-grid, .sec-grid, .contact-wrapper, .footer-grid { grid-template-columns: 1fr; }
+            
+            /* Center Hero on Mobile */
+            .hero-content { text-align: center; margin-bottom: 40px; }
+            .hero-sub-2 { margin-left: auto; margin-right: auto; }
+            .hero-btn-group { justify-content: center; }
+            
+            .highlights { margin-top: 0; }
+            .hero h1 { font-size: 32px; }
+            .contact-info, .contact-form { padding: 30px; }
+            
+            .hero-bg-shape { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links .nav-item { display: none; }
+            .btn-primary { padding: 12px 24px; font-size: 15px; }
+            .hero { padding: 50px 0; }
+            .sec-grid { gap: 40px; }
+            .feature-item { padding: 25px; }
+            
+            /* Mobile Form: Phone and Email in separate rows */
+            .contact-grid-row { grid-template-columns: 1fr; gap: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-flex">
+            <div class="logo-box">
+                <a href="#" class="logo"><i class="fas fa-cube"></i> Doclyfy</a>
+                <span class="powered-by">Implemented by ClixorBD</span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="#features" class="nav-item">Features</a>
+                <a href="#contact" class="nav-item">Contact</a>
+                <a href="#contact" class="btn btn-primary">রিকুয়েস্ট ডেমো <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-shield-alt"></i> HIPAA-Compliant & Secure
+                </div>
+                <h1>ডাক্তারদের পার্সনাল ব্র্যান্ডিংয়ের জন্য নিজস্ব ওয়েবসাইট সহ <span style="color:var(--primary)">কমপ্লিট প্র্যাক্টিস ম্যানেজমেন্ট সলিউশন</span></h1>
+                
+                <p class="hero-sub-1">
+                    ওয়েবসাইট + ই-প্রেসক্রিপশন + অ্যাপয়েন্টমেন্ট সিস্টেম — সব এক প্ল্যাটফর্মে।
+                </p>
+                <p class="hero-sub-2">
+                    USA Healthcare Law & Security Model মেনে তৈরি। Solo Doctor এবং Clinic উভয়ের জন্য পারফেক্ট।
+                </p>
+
+                <div class="hero-btn-group">
+                    <a href="#contact" class="btn btn-primary">রিকুয়েস্ট ডেমো</a>
+                    <button onclick="openVideo()" class="btn btn-outline"><i class="fas fa-play"></i> ভিডিও দেখুন</button>
+                </div>
+            </div>
+            <div class="hero-img-box">
+                <div class="hero-bg-shape"></div>
+                <img src="https://placehold.co/600x400/7c3aed/ffffff?text=Doclyfy+Premium+Dashboard" alt="Dashboard" class="hero-img">
+            </div>
+        </div>
+    </section>
+
+    <section class="container highlights">
+        <div class="highlight-grid">
+            <div class="highlight-card">
+                <div class="h-icon"><i class="fas fa-laptop-medical"></i></div>
+                <h3>নিজস্ব ওয়েবসাইট ও ব্র্যান্ডিং</h3>
+                <p>ফ্রি সাবডোমেইন নয়, আপনার নিজের ডোমেইনে (যেমন: www.drsakib.com) সম্পূর্ণ ওয়েবসাইট তৈরি করে দেয়া হবে।</p>
+            </div>
+            <div class="highlight-card">
+                <div class="h-icon"><i class="fas fa-database"></i></div>
+                <h3>১২৭k+ মেডিসিন ডাটাবেস</h3>
+                <p>সব ব্র্যান্ডের আপডেট মেডিসিন লিস্ট। মাত্র কয়েক ক্লিকেই নির্ভুল ই-প্রেসক্রিপশন প্রিন্ট করুন।</p>
+            </div>
+            <div class="highlight-card">
+                <div class="h-icon"><i class="fas fa-calendar-check"></i></div>
+                <h3>হাইব্রিড অ্যাপয়েন্টমেন্ট</h3>
+                <p>রোগীরা অনলাইনে বুক করতে পারবে এবং আপনি চেম্বারে বসে অফলাইন সিরিয়ালও ম্যানেজ করতে পারবেন।</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="section-padding">
+        <div class="container">
+            <div class="text-center" style="max-width: 700px; margin: 0 auto 50px;">
+                <h2 style="color: var(--primary-dark)">একটি সফটওয়্যার, হাজারো সুবিধা</h2>
+                <p>আপনার চেম্বার বা ক্লিনিক পরিচালনার জন্য প্রয়োজনীয় প্রতিটি ফিচার এখানে রয়েছে।</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="f-icon-sm"><i class="fas fa-file-medical-alt"></i></div>
+                    <h4>Smart E-Prescription</h4>
+                    <p style="font-size: 14px;">বাংলা/ইংরেজি টাইপিং, অটো সাজেশন এবং টেমপ্লেট সেভ করার সুবিধা।</p>
+                </div>
+                <div class="feature-item">
+                    <div class="f-icon-sm"><i class="fas fa-user-injured"></i></div>
+                    <h4>Patient Portal</h4>
+                    <p style="font-size: 14px;">রোগীরা তাদের রিপোর্ট, পুরনো প্রেসক্রিপশন লগইন করে দেখতে পারবে।</p>
+                </div>
+                <div class="feature-item">
+                    <div class="f-icon-sm"><i class="fas fa-file-invoice-dollar"></i></div>
+                    <h4>Billing & Accounts</h4>
+                    <p style="font-size: 14px;">দৈনিক আয়-ব্যয়ের হিসাব, ইনভয়েস প্রিন্ট এবং ডিউ কালেকশন।</p>
+                </div>
+                <div class="feature-item">
+                    <div class="f-icon-sm"><i class="fas fa-chart-pie"></i></div>
+                    <h4>Analytics Report</h4>
+                    <p style="font-size: 14px;">কোন মাসে কত রোগী, কোন রোগের রোগী বেশি - সব গ্রাফ আকারে দেখুন।</p>
+                </div>
+                <div class="feature-item">
+                    <div class="f-icon-sm"><i class="fas fa-envelope-open-text"></i></div>
+                    <h4>E-mail Notification</h4>
+                    <p style="font-size: 14px;">অ্যাপয়েন্টমেন্ট রিমাইন্ডার এবং ফলো-আপ অটোমেটিক ইমেইল।</p>
+                </div>
+                <div class="feature-item">
+                    <div class="f-icon-sm"><i class="fas fa-network-wired"></i></div>
+                    <h4>Department Management</h4>
+                    <p style="font-size: 14px;">ক্লিনিকের জন্য আলাদা ডিপার্টমেন্ট, ডাক্তার এবং রিসিপশনিস্ট লগইন।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding security-section">
+        <div class="container sec-grid">
+            <div>
+                <h2 style="font-size: 36px; margin-bottom: 20px;">আপনার ডাটা সম্পূর্ণ নিরাপদ</h2>
+                <p style="font-size: 18px; opacity: 0.9; margin-bottom: 30px;">
+                    আমরা ব্যবহার করি USA Healthcare (HIPAA) স্ট্যান্ডার্ড এনক্রিপশন। আপনার এবং রোগীর তথ্য ক্লাউডে সম্পূর্ণ সুরক্ষিত থাকে। কম্পিউটার নষ্ট হলেও ডাটা হারাবে না।
+                </p>
+                <ul class="sec-list" style="list-style: none;">
+                    <li><i class="fas fa-check-circle"></i> End-to-End Encryption</li>
+                    <li><i class="fas fa-check-circle"></i> Daily Auto Backup</li>
+                    <li><i class="fas fa-check-circle"></i> Secure Doctor Login</li>
+                </ul>
+            </div>
+            <div class="text-center">
+                <i class="fas fa-shield-virus" style="font-size: 180px; color: rgba(255,255,255,0.08);"></i>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section-padding contact-section">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 50px;">
+                <h2>যোগাযোগ করুন</h2>
+                <p>ডেমো দেখতে অথবা বিস্তারিত জানতে নিচের ফর্মটি পূরণ করুন।</p>
+            </div>
+
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <div>
+                        <h3>Contact Info</h3>
+                        <p style="color: rgba(255,255,255,0.8); margin-bottom: 40px;">আমাদের সাপোর্ট টিম ২৪/৭ আপনার সেবায় নিয়োজিত।</p>
+                        
+                        <div class="info-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <strong style="display: block; color: var(--accent);">Phone:</strong>
+                                01943-181939
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong style="display: block; color: var(--accent);">Email:</strong>
+                                support@doclyfy.com
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong style="display: block; color: var(--accent);">Dhaka Address:</strong>
+                                Mirpur-6, Dhaka, Bangladesh
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-map-pin"></i>
+                            <div>
+                                <strong style="display: block; color: var(--accent);">2nd Address:</strong>
+                                Muslimmoor, Shapano Vaban,<br>Bhairab, Kishoreganj
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/clixorbd" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.linkedin.com/in/aziz102/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://wa.me/8801943181939" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <label>আপনার নাম <span style="color:red">*</span></label>
+                            <input type="text" class="form-control" placeholder="ডঃ আব্দুল্লাহ" required>
+                        </div>
+                        
+                        <div class="contact-grid-row">
+                            <div class="form-group">
+                                <label>ফোন নাম্বার <span style="color:red">*</span></label>
+                                <input type="tel" class="form-control" placeholder="019..." required>
+                            </div>
+                            <div class="form-group">
+                                <label>ইমেইল <span style="color:red">*</span></label>
+                                <input type="email" class="form-control" placeholder="example@mail.com" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>ফোনে কথা বলার উপযুক্ত সময় <span style="color:red">*</span></label>
+                            <input type="text" class="form-control" placeholder="যেমন: সন্ধ্যা ৭টা থেকে রাত ৯টা" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>আপনার মেসেজ (অপশনাল)</label>
+                            <textarea class="form-control" rows="4" placeholder="অন্য কিছু জানার থাকলে এখানে লিখুন..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">রিকুয়েস্ট ডেমো</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo" style="color: white; margin-bottom: 15px; font-size: 24px;">Doclyfy</div>
+                    <div style="font-size: 13px; color: #cbd5e1; margin-bottom: 20px; font-weight: 500;">
+                        USA-tested Practice Management Software for Bangladeshi Doctors.
+                    </div>
+                    <p style="color: #94a3b8;">
+                        বাংলাদেশের স্বাস্থ্যসেবাকে ডিজিটাল করার লক্ষ্যে আমরা কাজ করছি। ডাক্তার এবং ক্লিনিক ম্যানেজমেন্টের জন্য আমরাই সেরা সমাধান।
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-angle-right"></i> হোম</a></li>
+                        <li><a href="#features"><i class="fas fa-angle-right"></i> ফিচারসমূহ</a></li>
+                        <li><a href="#contact"><i class="fas fa-angle-right"></i> যোগাযোগ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Website Design</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Software Dev</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Digital Marketing</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right"></i> Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p style="color: #94a3b8; font-size: 14px;">নতুন আপডেট পেতে সাবস্ক্রাইব করুন।</p>
+                    <div style="display: flex; gap: 5px; margin-top: 15px;">
+                        <input type="email" placeholder="Email address" style="padding: 12px; border-radius: 8px; border: none; width: 100%; background: #334155; color: white;">
+                        <button class="btn btn-primary" style="padding: 10px 15px; border-radius: 8px;"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div style="text-align: left;">
+                    <p>&copy; 2024 ClixorBD. All rights reserved.</p>
+                    <p style="font-size: 12px; color: #64748b; margin-top: 5px;">Powered by Doclyfy | Implemented by ClixorBD</p>
+                </div>
+                <div style="display: flex; gap: 20px;">
+                    <a href="#" style="color: #94a3b8; text-decoration: none;">Privacy Policy</a>
+                    <a href="https://clixorbd.com" target="_blank" style="color: #94a3b8; text-decoration: none;">Visit ClixorBD.com</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="video-modal" id="videoModal">
+        <button class="close-btn" onclick="closeVideo()"><i class="fas fa-times"></i></button>
+        <div class="modal-content">
+            <iframe id="youtubeFrame" src="" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <script>
+        // Modal Functionality
+        const modal = document.getElementById('videoModal');
+        const iframe = document.getElementById('youtubeFrame');
+        const videoSrc = "https://www.youtube.com/embed/LXb3EKWsInQ"; // Replace with your desired video ID
+
+        function openVideo() {
+            modal.classList.add('active');
+            iframe.src = videoSrc + "?autoplay=1"; // Auto play when opened
+        }
+
+        function closeVideo() {
+            modal.classList.remove('active');
+            iframe.src = ""; // Stop video playback
+        }
+
+        // Close modal when clicking outside content
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeVideo();
+            }
+        });
+    </script>
+
+</body>
+</html>
